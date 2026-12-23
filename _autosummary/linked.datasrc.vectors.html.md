@@ -91,7 +91,7 @@ Fit and transform in one step.
 * **Return type:**
   `ndarray`
 
-### linked.datasrc.vectors.adaptive_knn_graph(vectors, , n_neighbors=15, metric='euclidean', local_connectivity=1, bandwidth=1.0, approximate=True, n_jobs=-1)
+### linked.datasrc.vectors.adaptive_knn_graph(vectors, `*`, n_neighbors=15, metric='euclidean', local_connectivity=1, bandwidth=1.0, approximate=True, n_jobs=-1)
 
 Construct k-NN graph with adaptive distance scaling (UMAP-style).
 
@@ -121,7 +121,7 @@ preserve local structure in varying-density regions.
 True
 ```
 
-### linked.datasrc.vectors.epsilon_graph(vectors, , radius, metric='euclidean', mode='distance', approximate=False, n_jobs=-1)
+### linked.datasrc.vectors.epsilon_graph(vectors, `*`, radius, metric='euclidean', mode='distance', approximate=False, n_jobs=-1)
 
 Construct an epsilon-neighborhood graph.
 
@@ -148,7 +148,7 @@ Connect all pairs of points within distance radius of each other.
 True
 ```
 
-### linked.datasrc.vectors.knn_graph(vectors, , n_neighbors=15, metric='euclidean', mode='distance', include_self=False, approximate=True, n_jobs=-1)
+### linked.datasrc.vectors.knn_graph(vectors, `*`, n_neighbors=15, metric='euclidean', mode='distance', include_self=False, approximate=True, n_jobs=-1)
 
 Construct a k-nearest neighbors graph from vectors.
 
@@ -178,7 +178,7 @@ with optional distance weights.
 True
 ```
 
-### linked.datasrc.vectors.mutual_knn_graph(vectors, , n_neighbors=15, metric='euclidean', mode='distance', approximate=True, ensure_connectivity='mst', n_jobs=-1)
+### linked.datasrc.vectors.mutual_knn_graph(vectors, `*`, n_neighbors=15, metric='euclidean', mode='distance', approximate=True, ensure_connectivity='mst', n_jobs=-1)
 
 Construct a mutual k-nearest neighbors graph.
 
@@ -213,7 +213,7 @@ and improves local structure preservation in high dimensions.
 True
 ```
 
-### linked.datasrc.vectors.random_graph(n_nodes, , model='erdos_renyi', p=None, m=None, k=None, weighted=False, seed=None)
+### linked.datasrc.vectors.random_graph(n_nodes, `*`, model='erdos_renyi', p=None, m=None, k=None, weighted=False, seed=None)
 
 Generate a random graph according to classical random graph models.
 

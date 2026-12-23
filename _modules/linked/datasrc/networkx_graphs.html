@@ -469,95 +469,99 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="330"><span class="sd">        &gt;&gt;&gt; G.number_of_edges()</span>
 </span><span data-line="331"><span class="sd">        1</span>
 </span><span data-line="332"><span class="sd">        """</span>
-</span><span data-line="333">        <span class="n">ctx</span> <span class="o">=</span> <span class="n">ctx</span> <span class="ow">or</span> <span class="p">{}</span>
-</span><span data-line="334">        <span class="n">id_field</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id_field"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">)</span>
-</span><span data-line="335">        <span class="n">source_field</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"source_field"</span><span class="p">,</span> <span class="s2">"source"</span><span class="p">)</span>
-</span><span data-line="336">        <span class="n">target_field</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"target_field"</span><span class="p">,</span> <span class="s2">"target"</span><span class="p">)</span>
-</span><span data-line="337">
-</span><span data-line="338">        <span class="n">G</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">Graph</span><span class="p">()</span>
-</span><span data-line="339">
-</span><span data-line="340">        <span class="c1"># Add nodes with attributes</span>
-</span><span data-line="341">        <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">nodes_and_links</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"nodes"</span><span class="p">,</span> <span class="p">[]):</span>
-</span><span data-line="342">            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
-</span><span data-line="343">                <span class="n">node_id</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">id_field</span><span class="p">)</span>
-</span><span data-line="344">                <span class="c1"># Get other attributes (excluding id)</span>
-</span><span data-line="345">                <span class="n">attrs</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="n">id_field</span><span class="p">}</span>
-</span><span data-line="346">                <span class="n">G</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="o">**</span><span class="n">attrs</span><span class="p">)</span>
-</span><span data-line="347">            <span class="k">else</span><span class="p">:</span>
-</span><span data-line="348">                <span class="n">G</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">node</span><span class="p">))</span>
-</span><span data-line="349">
-</span><span data-line="350">        <span class="c1"># Add edges with attributes</span>
-</span><span data-line="351">        <span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">nodes_and_links</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"links"</span><span class="p">,</span> <span class="p">[]):</span>
-</span><span data-line="352">            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">link</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
-</span><span data-line="353">                <span class="n">src</span> <span class="o">=</span> <span class="n">link</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">source_field</span><span class="p">)</span>
-</span><span data-line="354">                <span class="n">tgt</span> <span class="o">=</span> <span class="n">link</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">target_field</span><span class="p">)</span>
-</span><span data-line="355">                <span class="c1"># Get edge attributes (excluding source and target)</span>
-</span><span data-line="356">                <span class="n">attrs</span> <span class="o">=</span> <span class="p">{</span>
-</span><span data-line="357">                    <span class="n">k</span><span class="p">:</span> <span class="n">v</span>
-</span><span data-line="358">                    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">link</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
-</span><span data-line="359">                    <span class="k">if</span> <span class="n">k</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">source_field</span><span class="p">,</span> <span class="n">target_field</span><span class="p">)</span>
-</span><span data-line="360">                <span class="p">}</span>
-</span><span data-line="361">                <span class="n">G</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">tgt</span><span class="p">,</span> <span class="o">**</span><span class="n">attrs</span><span class="p">)</span>
-</span><span data-line="362">
-</span><span data-line="363">        <span class="k">return</span> <span class="n">G</span></div>
+</span><span data-line="333">        <span class="k">return</span> <span class="n">_add_nodes_and_links</span><span class="p">(</span><span class="n">nx</span><span class="o">.</span><span class="n">Graph</span><span class="p">(),</span> <span class="n">nodes_and_links</span><span class="p">,</span> <span class="n">ctx</span><span class="p">)</span></div>
 
-</span><span data-line="364">
+</span><span data-line="334">
+</span><span data-line="335">    <span class="k">def</span><span class="w"> </span><span class="nf">_add_nodes_and_links</span><span class="p">(</span>
+</span><span data-line="336">        <span class="n">G</span><span class="p">:</span> <span class="n">nx</span><span class="o">.</span><span class="n">Graph</span><span class="p">,</span> <span class="n">nodes_and_links</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">ctx</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span data-line="337">    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">nx</span><span class="o">.</span><span class="n">Graph</span><span class="p">:</span>
+</span><span data-line="338"><span class="w">        </span><span class="sd">"""Add the nodes and links to ``G``, directed or not, and return it."""</span>
+</span><span data-line="339">        <span class="n">ctx</span> <span class="o">=</span> <span class="n">ctx</span> <span class="ow">or</span> <span class="p">{}</span>
+</span><span data-line="340">        <span class="n">id_field</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id_field"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">)</span>
+</span><span data-line="341">        <span class="n">source_field</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"source_field"</span><span class="p">,</span> <span class="s2">"source"</span><span class="p">)</span>
+</span><span data-line="342">        <span class="n">target_field</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"target_field"</span><span class="p">,</span> <span class="s2">"target"</span><span class="p">)</span>
+</span><span data-line="343">
+</span><span data-line="344">        <span class="c1"># Add nodes with attributes</span>
+</span><span data-line="345">        <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">nodes_and_links</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"nodes"</span><span class="p">,</span> <span class="p">[]):</span>
+</span><span data-line="346">            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+</span><span data-line="347">                <span class="n">node_id</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">id_field</span><span class="p">)</span>
+</span><span data-line="348">                <span class="c1"># Get other attributes (excluding id)</span>
+</span><span data-line="349">                <span class="n">attrs</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="n">id_field</span><span class="p">}</span>
+</span><span data-line="350">                <span class="n">G</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="n">node_id</span><span class="p">,</span> <span class="o">**</span><span class="n">attrs</span><span class="p">)</span>
+</span><span data-line="351">            <span class="k">else</span><span class="p">:</span>
+</span><span data-line="352">                <span class="n">G</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">node</span><span class="p">))</span>
+</span><span data-line="353">
+</span><span data-line="354">        <span class="c1"># Add edges with attributes</span>
+</span><span data-line="355">        <span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">nodes_and_links</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"links"</span><span class="p">,</span> <span class="p">[]):</span>
+</span><span data-line="356">            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">link</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+</span><span data-line="357">                <span class="n">src</span> <span class="o">=</span> <span class="n">link</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">source_field</span><span class="p">)</span>
+</span><span data-line="358">                <span class="n">tgt</span> <span class="o">=</span> <span class="n">link</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">target_field</span><span class="p">)</span>
+</span><span data-line="359">                <span class="c1"># Get edge attributes (excluding source and target)</span>
+</span><span data-line="360">                <span class="n">attrs</span> <span class="o">=</span> <span class="p">{</span>
+</span><span data-line="361">                    <span class="n">k</span><span class="p">:</span> <span class="n">v</span>
+</span><span data-line="362">                    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">link</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+</span><span data-line="363">                    <span class="k">if</span> <span class="n">k</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">source_field</span><span class="p">,</span> <span class="n">target_field</span><span class="p">)</span>
+</span><span data-line="364">                <span class="p">}</span>
+</span><span data-line="365">                <span class="n">G</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">tgt</span><span class="p">,</span> <span class="o">**</span><span class="n">attrs</span><span class="p">)</span>
+</span><span data-line="366">
+</span><span data-line="367">        <span class="k">return</span> <span class="n">G</span>
+</span><span data-line="368">
 <div class="viewcode-block" id="nodes_and_links_to_networkx_digraph">
 <a class="viewcode-back" href="../../../_autosummary/linked.datasrc.networkx_graphs.html#linked.datasrc.networkx_graphs.nodes_and_links_to_networkx_digraph">[docs]</a>
-</span><span data-line="365">    <span class="k">def</span><span class="w"> </span><span class="nf">nodes_and_links_to_networkx_digraph</span><span class="p">(</span>
-</span><span data-line="366">        <span class="n">nodes_and_links</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">ctx</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="kc">None</span>
-</span><span data-line="367">    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">nx</span><span class="o">.</span><span class="n">DiGraph</span><span class="p">:</span>
-</span><span data-line="368"><span class="w">        </span><span class="sd">"""</span>
-</span><span data-line="369"><span class="sd">        Convert nodes_and_links dict to NetworkX directed graph.</span>
-</span><span data-line="370">
-</span><span data-line="371"><span class="sd">        Same as nodes_and_links_to_networkx_graph but returns DiGraph.</span>
-</span><span data-line="372">
-</span><span data-line="373"><span class="sd">        Examples</span>
-</span><span data-line="374"><span class="sd">        --------</span>
-</span><span data-line="375"><span class="sd">        &gt;&gt;&gt; data = {'nodes': [{'id': '0'}, {'id': '1'}], 'links': [{'source': '0', 'target': '1'}]}</span>
-</span><span data-line="376"><span class="sd">        &gt;&gt;&gt; G = nodes_and_links_to_networkx_digraph(data)</span>
-</span><span data-line="377"><span class="sd">        &gt;&gt;&gt; G.is_directed()</span>
-</span><span data-line="378"><span class="sd">        True</span>
-</span><span data-line="379"><span class="sd">        """</span>
-</span><span data-line="380">        <span class="c1"># Reuse the graph conversion logic but create DiGraph</span>
-</span><span data-line="381">        <span class="n">G_undirected</span> <span class="o">=</span> <span class="n">nodes_and_links_to_networkx_graph</span><span class="p">(</span><span class="n">nodes_and_links</span><span class="p">,</span> <span class="n">ctx</span><span class="p">)</span>
-</span><span data-line="382">        <span class="k">return</span> <span class="n">nx</span><span class="o">.</span><span class="n">DiGraph</span><span class="p">(</span><span class="n">G_undirected</span><span class="p">)</span></div>
+</span><span data-line="369">    <span class="k">def</span><span class="w"> </span><span class="nf">nodes_and_links_to_networkx_digraph</span><span class="p">(</span>
+</span><span data-line="370">        <span class="n">nodes_and_links</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">ctx</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span data-line="371">    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">nx</span><span class="o">.</span><span class="n">DiGraph</span><span class="p">:</span>
+</span><span data-line="372"><span class="w">        </span><span class="sd">"""</span>
+</span><span data-line="373"><span class="sd">        Convert nodes_and_links dict to NetworkX directed graph.</span>
+</span><span data-line="374">
+</span><span data-line="375"><span class="sd">        Same as nodes_and_links_to_networkx_graph but returns DiGraph.</span>
+</span><span data-line="376">
+</span><span data-line="377"><span class="sd">        Examples</span>
+</span><span data-line="378"><span class="sd">        --------</span>
+</span><span data-line="379"><span class="sd">        &gt;&gt;&gt; data = {'nodes': [{'id': '0'}, {'id': '1'}], 'links': [{'source': '0', 'target': '1'}]}</span>
+</span><span data-line="380"><span class="sd">        &gt;&gt;&gt; G = nodes_and_links_to_networkx_digraph(data)</span>
+</span><span data-line="381"><span class="sd">        &gt;&gt;&gt; G.is_directed()</span>
+</span><span data-line="382"><span class="sd">        True</span>
+</span><span data-line="383"><span class="sd">        &gt;&gt;&gt; list(G.edges)</span>
+</span><span data-line="384"><span class="sd">        [('0', '1')]</span>
+</span><span data-line="385"><span class="sd">        """</span>
+</span><span data-line="386">        <span class="k">return</span> <span class="n">_add_nodes_and_links</span><span class="p">(</span><span class="n">nx</span><span class="o">.</span><span class="n">DiGraph</span><span class="p">(),</span> <span class="n">nodes_and_links</span><span class="p">,</span> <span class="n">ctx</span><span class="p">)</span></div>
 
-</span><span data-line="383">
-</span><span data-line="384">
-</span><span data-line="385"><span class="c1"># ============================================================================</span>
-</span><span data-line="386"><span class="c1"># Register transformations</span>
-</span><span data-line="387"><span class="c1"># ============================================================================</span>
+</span><span data-line="387">
 </span><span data-line="388">
-</span><span data-line="389"><span class="k">if</span> <span class="n">_has_networkx</span><span class="p">:</span>
-</span><span data-line="390">    <span class="k">with</span> <span class="n">suppress</span><span class="p">(</span><span class="ne">ImportError</span><span class="p">,</span> <span class="ne">ModuleNotFoundError</span><span class="p">):</span>
-</span><span data-line="391">        <span class="c1"># NetworkX Graph (undirected) conversions</span>
-</span><span data-line="392">        <span class="n">register_transformation</span><span class="p">(</span><span class="s2">"networkx_graph"</span><span class="p">,</span> <span class="s2">"edgelist"</span><span class="p">,</span> <span class="n">cost</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)(</span>
-</span><span data-line="393">            <span class="n">networkx_to_edgelist</span>
-</span><span data-line="394">        <span class="p">)</span>
-</span><span data-line="395">        <span class="n">register_transformation</span><span class="p">(</span><span class="s2">"edgelist"</span><span class="p">,</span> <span class="s2">"networkx_graph"</span><span class="p">,</span> <span class="n">cost</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)(</span>
-</span><span data-line="396">            <span class="n">edgelist_to_networkx_graph</span>
-</span><span data-line="397">        <span class="p">)</span>
-</span><span data-line="398">        <span class="n">register_transformation</span><span class="p">(</span><span class="s2">"networkx_graph"</span><span class="p">,</span> <span class="s2">"nodes_and_links"</span><span class="p">,</span> <span class="n">cost</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)(</span>
-</span><span data-line="399">            <span class="n">networkx_to_nodes_and_links</span>
-</span><span data-line="400">        <span class="p">)</span>
-</span><span data-line="401">        <span class="n">register_transformation</span><span class="p">(</span><span class="s2">"nodes_and_links"</span><span class="p">,</span> <span class="s2">"networkx_graph"</span><span class="p">,</span> <span class="n">cost</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)(</span>
-</span><span data-line="402">            <span class="n">nodes_and_links_to_networkx_graph</span>
-</span><span data-line="403">        <span class="p">)</span>
-</span><span data-line="404">
-</span><span data-line="405">        <span class="c1"># NetworkX DiGraph (directed) conversions</span>
-</span><span data-line="406">        <span class="n">register_transformation</span><span class="p">(</span><span class="s2">"networkx_digraph"</span><span class="p">,</span> <span class="s2">"edgelist"</span><span class="p">,</span> <span class="n">cost</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)(</span>
-</span><span data-line="407">            <span class="n">networkx_to_edgelist</span>
-</span><span data-line="408">        <span class="p">)</span>
-</span><span data-line="409">        <span class="n">register_transformation</span><span class="p">(</span><span class="s2">"edgelist"</span><span class="p">,</span> <span class="s2">"networkx_digraph"</span><span class="p">,</span> <span class="n">cost</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)(</span>
-</span><span data-line="410">            <span class="n">edgelist_to_networkx_digraph</span>
-</span><span data-line="411">        <span class="p">)</span>
-</span><span data-line="412">        <span class="n">register_transformation</span><span class="p">(</span><span class="s2">"networkx_digraph"</span><span class="p">,</span> <span class="s2">"nodes_and_links"</span><span class="p">,</span> <span class="n">cost</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)(</span>
-</span><span data-line="413">            <span class="n">networkx_to_nodes_and_links</span>
-</span><span data-line="414">        <span class="p">)</span>
-</span><span data-line="415">        <span class="n">register_transformation</span><span class="p">(</span><span class="s2">"nodes_and_links"</span><span class="p">,</span> <span class="s2">"networkx_digraph"</span><span class="p">,</span> <span class="n">cost</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)(</span>
-</span><span data-line="416">            <span class="n">nodes_and_links_to_networkx_digraph</span>
-</span><span data-line="417">        <span class="p">)</span>
+</span><span data-line="389"><span class="c1"># ============================================================================</span>
+</span><span data-line="390"><span class="c1"># Register transformations</span>
+</span><span data-line="391"><span class="c1"># ============================================================================</span>
+</span><span data-line="392">
+</span><span data-line="393"><span class="k">if</span> <span class="n">_has_networkx</span><span class="p">:</span>
+</span><span data-line="394">    <span class="k">with</span> <span class="n">suppress</span><span class="p">(</span><span class="ne">ImportError</span><span class="p">,</span> <span class="ne">ModuleNotFoundError</span><span class="p">):</span>
+</span><span data-line="395">        <span class="c1"># NetworkX Graph (undirected) conversions</span>
+</span><span data-line="396">        <span class="n">register_transformation</span><span class="p">(</span><span class="s2">"networkx_graph"</span><span class="p">,</span> <span class="s2">"edgelist"</span><span class="p">,</span> <span class="n">cost</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)(</span>
+</span><span data-line="397">            <span class="n">networkx_to_edgelist</span>
+</span><span data-line="398">        <span class="p">)</span>
+</span><span data-line="399">        <span class="n">register_transformation</span><span class="p">(</span><span class="s2">"edgelist"</span><span class="p">,</span> <span class="s2">"networkx_graph"</span><span class="p">,</span> <span class="n">cost</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)(</span>
+</span><span data-line="400">            <span class="n">edgelist_to_networkx_graph</span>
+</span><span data-line="401">        <span class="p">)</span>
+</span><span data-line="402">        <span class="n">register_transformation</span><span class="p">(</span><span class="s2">"networkx_graph"</span><span class="p">,</span> <span class="s2">"nodes_and_links"</span><span class="p">,</span> <span class="n">cost</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)(</span>
+</span><span data-line="403">            <span class="n">networkx_to_nodes_and_links</span>
+</span><span data-line="404">        <span class="p">)</span>
+</span><span data-line="405">        <span class="n">register_transformation</span><span class="p">(</span><span class="s2">"nodes_and_links"</span><span class="p">,</span> <span class="s2">"networkx_graph"</span><span class="p">,</span> <span class="n">cost</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)(</span>
+</span><span data-line="406">            <span class="n">nodes_and_links_to_networkx_graph</span>
+</span><span data-line="407">        <span class="p">)</span>
+</span><span data-line="408">
+</span><span data-line="409">        <span class="c1"># NetworkX DiGraph (directed) conversions</span>
+</span><span data-line="410">        <span class="n">register_transformation</span><span class="p">(</span><span class="s2">"networkx_digraph"</span><span class="p">,</span> <span class="s2">"edgelist"</span><span class="p">,</span> <span class="n">cost</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)(</span>
+</span><span data-line="411">            <span class="n">networkx_to_edgelist</span>
+</span><span data-line="412">        <span class="p">)</span>
+</span><span data-line="413">        <span class="n">register_transformation</span><span class="p">(</span><span class="s2">"edgelist"</span><span class="p">,</span> <span class="s2">"networkx_digraph"</span><span class="p">,</span> <span class="n">cost</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)(</span>
+</span><span data-line="414">            <span class="n">edgelist_to_networkx_digraph</span>
+</span><span data-line="415">        <span class="p">)</span>
+</span><span data-line="416">        <span class="n">register_transformation</span><span class="p">(</span><span class="s2">"networkx_digraph"</span><span class="p">,</span> <span class="s2">"nodes_and_links"</span><span class="p">,</span> <span class="n">cost</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)(</span>
+</span><span data-line="417">            <span class="n">networkx_to_nodes_and_links</span>
+</span><span data-line="418">        <span class="p">)</span>
+</span><span data-line="419">        <span class="n">register_transformation</span><span class="p">(</span><span class="s2">"nodes_and_links"</span><span class="p">,</span> <span class="s2">"networkx_digraph"</span><span class="p">,</span> <span class="n">cost</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)(</span>
+</span><span data-line="420">            <span class="n">nodes_and_links_to_networkx_digraph</span>
+</span><span data-line="421">        <span class="p">)</span>
 </span></pre></div>
         </article><button class="back-to-top" type="button">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">

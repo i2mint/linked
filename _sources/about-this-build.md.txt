@@ -5,17 +5,19 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-11-22 19:25 UTC** from commit <a href="https://github.com/i2mint/linked/commit/7515f8161526d60a30a4ceb3d533d0719c5e4ad0"><code>7515f81</code></a> on branch <code>main</code>, for **linked 0.0.7** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-23 20:25 UTC** from commit <a href="https://github.com/i2mint/linked/commit/a5c3e6ccbe3bd4fde821e479f609cb429b09dec3"><code>a5c3e6c</code></a> on branch <code>main</code>, for **linked 0.0.7** (from <code>pyproject.toml</code>).
 
-:::{note}
-Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
+:::{warning}
+The documentation and the package may be misaligned:
+
+- The documented version (0.0.7) is behind the latest release on PyPI (0.0.8): `pip install linked` gives newer code than these docs describe.
 :::
 
 ## Source
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/i2mint/linked/commit/7515f8161526d60a30a4ceb3d533d0719c5e4ad0"><code>7515f8161526d60a30a4ceb3d533d0719c5e4ad0</code></a> |
+| Commit | <a href="https://github.com/i2mint/linked/commit/a5c3e6ccbe3bd4fde821e479f609cb429b09dec3"><code>a5c3e6ccbe3bd4fde821e479f609cb429b09dec3</code></a> |
 | Branch | <code>main</code> |
 | Tags at this commit | none |
 | Working tree | clean |
@@ -26,15 +28,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 | | |
 |---|---|
 | Repository | <code>i2mint/linked</code> |
-| Run | <a href="https://github.com/i2mint/linked/actions/runs/45060330985">45060330985</a> |
+| Run | <a href="https://github.com/i2mint/linked/actions/runs/51429622562">51429622562</a> |
 | Ref | <code>refs/heads/main</code> |
-| Event commit | <code>7515f8161526d60a30a4ceb3d533d0719c5e4ad0</code> (in the history of the built commit) |
+| Event commit | <code>a5c3e6ccbe3bd4fde821e479f609cb429b09dec3</code> (in the history of the built commit) |
 
 ## Tools
 
 | | |
 |---|---|
-| epythet | 0.2.23 |
+| epythet | 0.2.32 |
 | Sphinx | 9.1.1 |
 | docutils | 0.22.4 |
 | Python | 3.12.16 |
@@ -53,14 +55,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/linked/0.0.7/">0.0.7</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/linked/0.0.8/">0.0.8</a>, newer than the documented version (0.0.7).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/linked && cd linked
-git checkout 7515f8161526d60a30a4ceb3d533d0719c5e4ad0
-pip install "epythet==0.2.23"
+git checkout a5c3e6ccbe3bd4fde821e479f609cb429b09dec3
+pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

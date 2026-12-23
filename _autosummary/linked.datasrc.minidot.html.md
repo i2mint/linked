@@ -13,7 +13,7 @@ mini-dot: A very simple mini-language resembling graphviz dot
 
 Return a list of all non-overlapping matches of pattern in string.
 
-### linked.datasrc.minidot.mini_dot_to_graph_jdict(mini_dot, , field_names={'id': 'id', 'links': 'links', 'nodes': 'nodes', 'source': 'source', 'target': 'target'})
+### linked.datasrc.minidot.mini_dot_to_graph_jdict(mini_dot, `*`, field_names={'id': 'id', 'links': 'links', 'nodes': 'nodes', 'source': 'source', 'target': 'target'})
 
 Make a graph json dict from a mini-dot string.
 

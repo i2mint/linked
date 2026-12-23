@@ -68,7 +68,7 @@ True
 | [`reachable_from_kind`](#linked.reachable_from_kind)(kind)                          | Get all graph kinds reachable from a given kind.                    |
 | [`sources_for_kind`](#linked.sources_for_kind)(kind)                             | Get all graph kinds that can be converted to a given kind.          |
 
-### linked.adaptive_knn_graph(vectors, , n_neighbors=15, metric='euclidean', local_connectivity=1, bandwidth=1.0, approximate=True, n_jobs=-1)
+### linked.adaptive_knn_graph(vectors, `*`, n_neighbors=15, metric='euclidean', local_connectivity=1, bandwidth=1.0, approximate=True, n_jobs=-1)
 
 Construct k-NN graph with adaptive distance scaling (UMAP-style).
 
@@ -121,7 +121,7 @@ Convert a graph from one representation to another.
 True
 ```
 
-### linked.epsilon_graph(vectors, , radius, metric='euclidean', mode='distance', approximate=False, n_jobs=-1)
+### linked.epsilon_graph(vectors, `*`, radius, metric='euclidean', mode='distance', approximate=False, n_jobs=-1)
 
 Construct an epsilon-neighborhood graph.
 
@@ -185,7 +185,7 @@ List all registered graph kinds.
 True
 ```
 
-### linked.knn_graph(vectors, , n_neighbors=15, metric='euclidean', mode='distance', include_self=False, approximate=True, n_jobs=-1)
+### linked.knn_graph(vectors, `*`, n_neighbors=15, metric='euclidean', mode='distance', include_self=False, approximate=True, n_jobs=-1)
 
 Construct a k-nearest neighbors graph from vectors.
 
@@ -215,7 +215,7 @@ with optional distance weights.
 True
 ```
 
-### linked.mini_dot_to_graph_jdict(mini_dot, , field_names={'id': 'id', 'links': 'links', 'nodes': 'nodes', 'source': 'source', 'target': 'target'})
+### linked.mini_dot_to_graph_jdict(mini_dot, `*`, field_names={'id': 'id', 'links': 'links', 'nodes': 'nodes', 'source': 'source', 'target': 'target'})
 
 Make a graph json dict from a mini-dot string.
 
@@ -239,7 +239,7 @@ Make a graph json dict from a mini-dot string.
 {'source': '3', 'target': '7'}]}
 ```
 
-### linked.mutual_knn_graph(vectors, , n_neighbors=15, metric='euclidean', mode='distance', approximate=True, ensure_connectivity='mst', n_jobs=-1)
+### linked.mutual_knn_graph(vectors, `*`, n_neighbors=15, metric='euclidean', mode='distance', approximate=True, ensure_connectivity='mst', n_jobs=-1)
 
 Construct a mutual k-nearest neighbors graph.
 
@@ -274,7 +274,7 @@ and improves local structure preservation in high dimensions.
 True
 ```
 
-### linked.random_graph(n_nodes, , model='erdos_renyi', p=None, m=None, k=None, weighted=False, seed=None)
+### linked.random_graph(n_nodes, `*`, model='erdos_renyi', p=None, m=None, k=None, weighted=False, seed=None)
 
 Generate a random graph according to classical random graph models.
 

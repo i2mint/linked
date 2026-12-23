@@ -2,7 +2,6 @@
 
 > Create and transform graphs
 
-
 ## Pages in this subsection
 
 - [linked](linked.html.md): Create and transform graph data.
@@ -14,7 +13,7 @@
 - [linked.datasrc.minidot](linked.datasrc.minidot.html.md): mini-dot: A very simple mini-language resembling graphviz dot
 - [linked.datasrc.networkx_graphs](linked.datasrc.networkx_graphs.html.md): NetworkX graph representations and conversions.
 - [linked.datasrc.vectors](linked.datasrc.vectors.html.md): Graph construction from high-dimensional vector data.
-- [linked.util](linked.util.html.md): | &#96;ordered_unique&#96;(iterable)   |    |
+- [linked.util](linked.util.html.md): | ordered_unique(iterable) | |
 
 ## Optional
 

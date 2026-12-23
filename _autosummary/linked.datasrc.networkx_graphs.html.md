@@ -141,6 +141,8 @@ Same as nodes_and_links_to_networkx_graph but returns DiGraph.
 >>> G = nodes_and_links_to_networkx_digraph(data)
 >>> G.is_directed()
 True
+>>> list(G.edges)
+[('0', '1')]
 ```
 
 * **Return type:**

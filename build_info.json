@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-22T19:25:26Z",
+  "built_at": "2026-12-23T20:25:28Z",
   "package": {
     "name": "linked",
     "version": "0.0.7",
@@ -9,28 +9,28 @@
   },
   "git": {
     "available": true,
-    "commit": "7515f8161526d60a30a4ceb3d533d0719c5e4ad0",
-    "short_commit": "7515f81",
+    "commit": "a5c3e6ccbe3bd4fde821e479f609cb429b09dec3",
+    "short_commit": "a5c3e6c",
     "branch": "main",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/linked",
-    "commit_url": "https://github.com/i2mint/linked/commit/7515f8161526d60a30a4ceb3d533d0719c5e4ad0",
+    "commit_url": "https://github.com/i2mint/linked/commit/a5c3e6ccbe3bd4fde821e479f609cb429b09dec3",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/linked",
-    "sha": "7515f8161526d60a30a4ceb3d533d0719c5e4ad0",
+    "sha": "a5c3e6ccbe3bd4fde821e479f609cb429b09dec3",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "45060330985",
-    "run_url": "https://github.com/i2mint/linked/actions/runs/45060330985",
+    "run_id": "51429622562",
+    "run_url": "https://github.com/i2mint/linked/actions/runs/51429622562",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.23",
+    "epythet": "0.2.32",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -60,14 +60,16 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.0.7",
-    "relation": "same",
+    "latest": "0.0.8",
+    "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/linked && cd linked\ngit checkout 7515f8161526d60a30a4ceb3d533d0719c5e4ad0\npip install \"epythet==0.2.23\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/linked && cd linked\ngit checkout a5c3e6ccbe3bd4fde821e479f609cb429b09dec3\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
-    "aligned": true,
-    "notes": []
+    "aligned": false,
+    "notes": [
+      "The documented version (0.0.7) is behind the latest release on PyPI (0.0.8): `pip install linked` gives newer code than these docs describe."
+    ]
   }
 }
