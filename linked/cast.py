@@ -126,7 +126,7 @@ def _normalize_nodes_and_links(
     *,
     id_field: str = "id",
     source_field: str = "source",
-    target_field: str = "target"
+    target_field: str = "target",
 ) -> dict:
     """Normalize a nodes_and_links dict to standard field names."""
     nodes = obj.get("nodes", [])

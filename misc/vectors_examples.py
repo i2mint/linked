@@ -60,7 +60,7 @@ def example_mutual_knn():
         vectors, n_neighbors=10, approximate=False, ensure_connectivity="none"
     )
     print(f"Mutual k-NN edges: {len(graph_mutual)}")
-    print(f"Sparsity reduction: {len(graph_mutual)/len(graph_regular)*100:.1f}%")
+    print(f"Sparsity reduction: {len(graph_mutual) / len(graph_regular) * 100:.1f}%")
 
     # Mutual k-NN with MST connectivity
     graph_mutual_mst = mutual_knn_graph(
@@ -174,7 +174,7 @@ def example_large_scale():
         graph_approx = knn_graph(vectors, n_neighbors=15, approximate=True, n_jobs=-1)
         time_approx = time.time() - start
         print(f"Approximate k-NN: {time_approx:.2f} seconds, {len(graph_approx)} edges")
-        print(f"Speedup: {time_exact/time_approx:.1f}x")
+        print(f"Speedup: {time_exact / time_approx:.1f}x")
     except Exception as e:
         print(f"Approximate k-NN not available (pynndescent not installed)")
 
