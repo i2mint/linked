@@ -330,12 +330,16 @@ if _has_networkx:
         >>> G.number_of_edges()
         1
         """
+        return _add_nodes_and_links(nx.Graph(), nodes_and_links, ctx)
+
+    def _add_nodes_and_links(
+        G: nx.Graph, nodes_and_links: dict, ctx: dict = None
+    ) -> nx.Graph:
+        """Add the nodes and links to ``G``, directed or not, and return it."""
         ctx = ctx or {}
         id_field = ctx.get("id_field", "id")
         source_field = ctx.get("source_field", "source")
         target_field = ctx.get("target_field", "target")
-
-        G = nx.Graph()
 
         # Add nodes with attributes
         for node in nodes_and_links.get("nodes", []):
@@ -376,10 +380,10 @@ if _has_networkx:
         >>> G = nodes_and_links_to_networkx_digraph(data)
         >>> G.is_directed()
         True
+        >>> list(G.edges)
+        [('0', '1')]
         """
-        # Reuse the graph conversion logic but create DiGraph
-        G_undirected = nodes_and_links_to_networkx_graph(nodes_and_links, ctx)
-        return nx.DiGraph(G_undirected)
+        return _add_nodes_and_links(nx.DiGraph(), nodes_and_links, ctx)
 
 
 # ============================================================================

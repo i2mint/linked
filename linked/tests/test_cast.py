@@ -4,6 +4,7 @@ Tests for linked.cast graph conversion system.
 
 from contextlib import suppress
 import numpy as np
+import pytest
 
 
 # Test basic imports
@@ -128,6 +129,26 @@ def test_multi_hop_conversion():
     assert adj_matrix.shape[0] == adj_matrix.shape[1], "Should be square"
 
     print("✓ Multi-hop conversion tests passed")
+
+
+def test_links_to_networkx_digraph():
+    """Each link is one directed edge, with its own attributes."""
+    pytest.importorskip("networkx")
+    from linked.cast import convert_graph
+
+    graph = {
+        "nodes": [{"id": "a", "color": "red"}, {"id": "b"}, {"id": "c"}],
+        "links": [
+            {"source": "a", "target": "b", "weight": 1},
+            {"source": "b", "target": "a", "weight": 2},
+            {"source": "b", "target": "c", "weight": 3},
+        ],
+    }
+    G = convert_graph(graph, "networkx_digraph", from_kind="nodes_and_links")
+    assert sorted(G.edges(data="weight")) == [("a", "b", 1), ("b", "a", 2), ("b", "c", 3)]
+    assert G.nodes["a"] == {"color": "red"}
+    back = convert_graph(G, "nodes_and_links", from_kind="networkx_digraph")
+    assert back == graph
 
 
 def test_networkx_conversions():
